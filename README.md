@@ -15,6 +15,21 @@ Características principales:
 - Soporta distintos tipos de tareas: procesamiento por lotes, SQL, streaming, machine learning y análisis de grafos.
 - Compatible con múltiples lenguajes, como Python, Scala, Java y R.
 
+## Conceptos básicos de Apache Spark (nivel conceptual)
+
+Estos son los conceptos más importantes para empezar a entender Spark:
+
+- Computación distribuida: Spark divide el trabajo en partes pequeñas y las reparte entre varios nodos para procesar datos en paralelo.
+- Driver y ejecutores: el driver coordina el trabajo y los ejecutores ejecutan las tareas sobre los datos.
+- Clúster: conjunto de máquinas que colaboran para procesar grandes volúmenes de datos.
+- Particiones: Spark divide los datos en bloques llamados particiones; más particiones bien gestionadas suelen mejorar el paralelismo.
+- Transformaciones y acciones: las transformaciones preparan el plan de procesamiento y las acciones lanzan la ejecución real.
+- Evaluación perezosa (lazy evaluation): Spark no ejecuta inmediatamente cada transformación, sino que construye un plan y lo optimiza antes de correrlo.
+- DAG (grafo acíclico dirigido): representación interna del flujo de operaciones que Spark usa para optimizar la ejecución.
+- Tolerancia a fallos: si una parte del procesamiento falla, Spark puede recomputar datos a partir del historial de operaciones.
+- Cache y persistencia: permite guardar datos intermedios en memoria o disco para acelerar pasos repetidos.
+- Shuffle: intercambio de datos entre nodos durante operaciones como joins o groupBy; suele ser la parte más costosa si no se optimiza.
+
 ## ¿Qué es PySpark?
 
 PySpark es la API de Apache Spark para Python. Permite usar toda la potencia de Spark con una sintaxis más accesible para quienes trabajan en el ecosistema Python.

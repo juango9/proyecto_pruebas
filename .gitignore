@@ -2,3 +2,6 @@
 venv/
 .env/
 .venv/
+
+#Java en local JDK
+.local-jdk/

@@ -14,7 +14,7 @@ class limpiador:
         ]
         condicion = reduce(lambda x, y: x & y, condiciones)
         self.df = self.df.filter(condicion)
-        return self.df
+        return self
 
     def norm_minimos(self, col, minimo=None):
         # Admite una sola columna (col, minimo) o un diccionario {columna: minimo_o_lista}.
@@ -54,7 +54,7 @@ class limpiador:
                 expr_columna
             )
 
-        return self.df
+        return self
     
     
     def categorizar_personalizado(self, configuracion: dict):

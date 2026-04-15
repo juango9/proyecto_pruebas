@@ -81,26 +81,6 @@ def cargar_datos(spark, ruta_xlsx, ruta_csv):
     )
     return df
 
-def limpiar_ceros(limpiador_df, lista):
-
-    df_limpio = limpiador_df.eliminar_ceros(lista)
-
-    return df_limpio
-
-def modificar_minimos(limpiador_df, minimos_por_columna):
-
-    df_limpio = limpiador_df.norm_minimos(minimos_por_columna)
-
-    return df_limpio
-
-def creacion_rangos(limpiador_df, configuracion):
-
-    df_limpio = limpiador_df.categorizar_personalizado(configuracion)
-
-    return df_limpio
-
-
-
 spark = iniciar_spark()
 BASE_DIR = PROJECT_ROOT
 df = cargar_datos(
@@ -124,8 +104,10 @@ logger.info("Observaciones del lago de la albufera: %d", metricas["n_albufera"])
 df_albufera = df.filter(F.col("id").startswith("F"))
 
 #Instanciamos el limpiador y aplicamos las funciones de limpieza y creacion de rango.
-limpiador_df = Limpiador(df_albufera)
-df_limpio = limpiar_ceros(limpiador_df, COLUMNAS_CON_CEROS)
-df_limpio = modificar_minimos(limpiador_df, MINIMOS_POR_COLUMNA)
-df_limpio = creacion_rangos(limpiador_df, DICCIONARIO_RANGOS)
+limpiador_instancia = Limpiador(df_albufera)
+df_final = (limpiador_instancia
+            .eliminar_ceros(COLUMNAS_CON_CEROS)
+            .norm_minimos(MINIMOS_POR_COLUMNA)
+            .categorizar_personalizado(DICCIONARIO_RANGOS)
+            .df)
 
